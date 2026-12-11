@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brock Webring navigation</title>
+  <style>
+    :root { color-scheme: light dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: transparent; }
+    nav { display: flex; align-items: center; justify-content: center; gap: 12px; height: 56px; }
+    a { display: grid; place-items: center; width: 40px; height: 40px; color: #888; text-decoration: none; font: 27px/1 Georgia, serif; }
+    a:hover { color: #c44; }
+    a:focus-visible { outline: 2px solid #999; outline-offset: 1px; border-radius: 50%; }
+    img { display: block; width: 28px; height: 28px; padding: 1px; object-fit: contain; }
+    a:hover img { opacity: .75; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Brock Webring">
+    <a id="previous" href="./" target="_top" aria-label="Previous website in the Brock Webring" title="Previous site">←</a>
+    <a href="./" target="_top" aria-label="Brock Webring homepage" title="Brock Webring"><img src="fingerprint.svg" alt="" width="28" height="28" /></a>
+    <a id="next" href="./" target="_top" aria-label="Next website in the Brock Webring" title="Next site">→</a>
+  </nav>
+  <script type="module">
+    import { members } from './ring-data.mjs';
+    const requested = new URLSearchParams(location.search).get('site');
+    const site = members.find(member => member.id === requested);
+    if (site) {
+      for (const direction of ['previous', 'next']) {
+        const url = new URL('./go.html', location.href);
+        url.search = new URLSearchParams({ site: site.id, direction });
+        document.getElementById(direction).href = url.href;
+      }
+    }
+  </script>
+</body>
+</html>

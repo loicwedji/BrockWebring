@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#111110" />
+    <meta name="description" content="A circle of personal websites from the Brock community." />
+    <title>Brock Webring</title>
+    <link rel="icon" href="fingerprint.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="directory.js" type="module"></script>
+    <script src="graph.js" type="module"></script>
+    <script src="embed.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="./" aria-label="Brock Webring home"><img class="mark" src="fingerprint.svg" alt="" width="40" height="24" /></a>
+        <div><a href="#about">what's a webring?</a><a href="#directory">directory</a></div>
+      </nav>
+
+      <div class="welcome-layout">
+      <header class="intro" id="about">
+        <h1>Welcome to the Brock Webring.</h1>
+        <p>Meet the people of <a href="https://brocku.ca/">Brock University</a>, one personal website at a time. This webring brings together students and alumni to make our projects, ideas, and stories a little easier to discover.</p>
+        <p>There’s more to our community than a name on a class list. Pick a site on the ring and see what someone is building, writing, or thinking about. Follow the arrows to keep exploring.</p>
+        <a class="explore" href="https://loicwedji.com/">Start exploring <span aria-hidden="true">↗</span></a>
+      </header>
+      <figure class="ring-graph" aria-labelledby="graph-caption">
+        <svg id="ring-graph" viewBox="0 0 440 320" role="group" aria-labelledby="graph-title graph-description">
+          <title id="graph-title">The Brock Webring</title>
+          <desc id="graph-description">A ring of member websites. Select a named site to visit it. The same websites are listed in the directory below.</desc>
+          <ellipse class="graph-orbit" cx="220" cy="150" rx="164" ry="100" />
+          <image href="fingerprint.svg" x="206" y="119" width="28" height="28" aria-hidden="true" />
+          <text class="graph-title" x="220" y="172" text-anchor="middle" aria-hidden="true">Brock Webring</text>
+          <g id="graph-members"></g>
+        </svg>
+        <figcaption id="graph-caption">A small ring. Room to grow.</figcaption>
+      </figure>
+      </div>
+
+      <section class="directory" id="directory" aria-labelledby="members-title">
+        <div class="directory-heading">
+          <h2 id="members-title">The directory</h2>
+          <span class="site-count" id="site-count" role="status">1 site</span>
+        </div>
+        <label class="search-label" for="site-search">Search by name or website</label>
+        <input id="site-search" type="search" placeholder="Search by name or website…" autocomplete="off" aria-controls="member-list" />
+        <table>
+          <caption>Personal websites in the Brock Webring</caption>
+          <thead><tr><th scope="col">Name</th><th scope="col">Website</th></tr></thead>
+          <tbody id="member-list">
+            <tr><td>Loic Wedji</td><td><a href="https://loicwedji.com/">loicwedji.com <span aria-hidden="true">↗</span></a></td></tr>
+          </tbody>
+        </table>
+        <p class="empty-state" id="empty-state" hidden>No websites found. Try another name or URL.</p>
+      </section>
+
+      <section class="badge-section" aria-labelledby="badge-title">
+        <h2 id="badge-title">Take the ring with you</h2>
+        <p>A small badge for your site. The arrows visit the previous and next websites; the fingerprint brings you home.</p>
+        <iframe class="badge-preview" src="widget.html?site=loic" title="Brock Webring badge preview" width="180" height="56"></iframe>
+        <details>
+          <summary>Add it to your website</summary>
+          <p>This snippet is configured for loicwedji.com. Each registered member uses their own site ID.</p>
+          <label for="embed-code">Embed code</label>
+          <textarea id="embed-code" readonly spellcheck="false" rows="4"></textarea>
+          <button id="copy-embed" type="button">Copy embed code</button>
+          <span id="copy-status" role="status"></span>
+        </details>
+      </section>
+
+      <footer>Made for the people of Brock. <span>© 2026 Brock Webring.</span></footer>
+    </main>
+  </body>
+</html>

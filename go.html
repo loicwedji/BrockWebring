@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Brock Webring — next stop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <h1>Brock Webring</h1>
+    <p id="message">Finding the next website…</p>
+    <p><a id="destination" href="./">Return to the directory</a></p>
+    <noscript>Ring navigation needs JavaScript. You can visit the directory above instead.</noscript>
+  </main>
+  <script type="module">
+    import { neighbour } from './ring-data.mjs';
+    const params = new URLSearchParams(location.search);
+    const url = neighbour(params.get('site'), params.get('direction'));
+    if (url) {
+      const link = document.getElementById('destination');
+      link.href = url;
+      link.textContent = 'Continue to ' + new URL(url).hostname;
+      location.replace(url);
+    } else {
+      document.getElementById('message').textContent = 'This ring link is not recognised. Find a website in the directory.';
+    }
+  </script>
+</body>
+</html>
