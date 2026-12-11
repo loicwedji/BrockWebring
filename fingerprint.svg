@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <title>Brock Webring fingerprint</title>
-  <g stroke="#e4232b" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="24" cy="24" r="24" fill="#fe0000"/>
+  <g transform="translate(24 24) scale(.62) translate(-23.5 -24.5)" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M29 4c7 2 12 8 14 15"/>
     <path d="M20 5c11-1 19 8 21 21"/>
     <path d="M11 11c4-3 8-4 12-3 10 2 14 13 14 25"/>

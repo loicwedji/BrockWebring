@@ -69,8 +69,8 @@ main { width: min(100% - 64px, 1000px); }
 .graph-member { text-decoration: none; }
 .graph-member text { fill: #b3b2ac; font: 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
 .graph-hit-area { fill: transparent; }
-.graph-dot { fill: #cf4145; stroke: #111110; stroke-width: 3; }
-.graph-member:hover .graph-dot, .graph-member:focus .graph-dot { fill: #ff7277; stroke: #666; }
+.graph-dot { fill: #fe0000; stroke: #111110; stroke-width: 3; }
+.graph-member:hover .graph-dot, .graph-member:focus .graph-dot { fill: #ff5c5c; stroke: #666; }
 .graph-member:hover text, .graph-member:focus text { fill: #fff; text-decoration: underline; }
 .graph-member:focus { outline: none; }
 .graph-member.is-muted { opacity: .2; }
